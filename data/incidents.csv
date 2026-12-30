@@ -1,0 +1,49 @@
+description,category
+email asks user to click a link and confirm their password,Phishing
+fake bank message requests account verification to avoid suspension,Phishing
+spoofed email from HR asks staff to enter salary login details,Phishing
+"message says you won a prize, provide card details to claim it",Phishing
+suspicious email with a link to a lookalike login page,Phishing
+attacker impersonates the manager and asks for an urgent wire transfer,Phishing
+sms with a shortened link requests an OTP to update KYC,Phishing
+email claims the mailbox is full and asks to sign in again,Phishing
+fraudulent invoice email urges finance to pay a new bank account,Phishing
+social media message with a fake giveaway link collects credentials,Phishing
+caller pretends to be from the bank and asks for the PIN,Phishing
+QR code in an email leads to a counterfeit payment portal,Phishing
+phishing campaign imitates a courier company asking for payment,Phishing
+email pretending to be tax office offers a refund through a link,Phishing
+user typed their password on a fake website after receiving an email,Phishing
+deceptive email warns of account lock and demands immediate verification,Phishing
+ransomware encrypted documents and displays a payment demand,Malware
+antivirus flagged a trojan in a downloaded program,Malware
+computer shows many popups after installing free software,Malware
+keylogger found recording keystrokes on a workstation,Malware
+unknown process consumes CPU and contacts a command and control server,Malware
+worm replicates across network shares and infects other hosts,Malware
+infected USB drive executed a malicious script automatically,Malware
+macro in an attachment dropped a backdoor on the system,Malware
+spyware secretly sends screenshots to a remote server,Malware
+files were renamed with a strange extension and cannot be opened,Malware
+rootkit detected hiding processes on the server,Malware
+browser hijacker changes the homepage and redirects searches,Malware
+malicious executable disabled the antivirus and created startup entries,Malware
+botnet infection causes the machine to send spam traffic,Malware
+fake update installed a virus that corrupts files,Malware
+endpoint protection quarantined a suspicious payload running powershell,Malware
+intruder logged in with stolen credentials,Unauthorized Access
+multiple failed login attempts then a successful sign in from an unknown location,Unauthorized Access
+former staff member accessed the system with an account never disabled,Unauthorized Access
+user viewed confidential records without permission,Unauthorized Access
+unknown IP address connected to the server through remote desktop,Unauthorized Access
+brute force attack gained entry to the administrator account,Unauthorized Access
+employee used a colleague's password to open restricted files,Unauthorized Access
+attacker escalated privileges and accessed the database,Unauthorized Access
+login detected from another country while the user was in office,Unauthorized Access
+stranger entered the server room without authorization,Unauthorized Access
+exposed cloud storage was accessed by an outside party,Unauthorized Access
+someone changed account permissions without approval,Unauthorized Access
+an unrecognized device signed into the corporate VPN at midnight,Unauthorized Access
+default password on a router let an outsider into the admin panel,Unauthorized Access
+session token was reused to access another user's account,Unauthorized Access
+audit shows an unapproved account reading payroll data,Unauthorized Access

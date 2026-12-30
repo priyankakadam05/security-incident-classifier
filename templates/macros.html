@@ -1,0 +1,6 @@
+{% macro tag(c) %}<span class="tag {{ c.split()[0]|lower }}">{{c}}</span>{% endmacro %}
+{% macro table(rows, csrf) %}{% if rows %}<div class="scroll"><table><tr><th>Date and time</th><th>Incident</th><th>Category</th><th>Severity</th><th></th></tr>
+{% for r in rows %}<tr><td>{{r.created}}</td><td>{{r.description|truncate(70)}}</td><td>{{tag(r.category)}}</td><td class="{{r.severity}}">{{r.severity}}</td>
+<td class="row"><a class="btn ghost" href="{{ url_for('result', item_id=r.id) }}">View</a>
+<form method="post" action="{{ url_for('delete', item_id=r.id) }}" data-confirm="Delete this record permanently?"><input type="hidden" name="csrf" value="{{csrf}}"><button class="btn danger">Delete</button></form></td></tr>{% endfor %}</table></div>
+{% else %}<div class="empty">🛰️<p>No incidents found. <a href="{{ url_for('analyze_page') }}">Analyze one now</a></p></div>{% endif %}{% endmacro %}

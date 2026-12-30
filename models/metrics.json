@@ -1,0 +1,41 @@
+{
+  "samples": 48,
+  "accuracy": 0.625,
+  "report": {
+    "Phishing": {
+      "precision": 0.7,
+      "recall": 0.875,
+      "f1-score": 0.7777777777777778,
+      "support": 16.0
+    },
+    "Malware": {
+      "precision": 0.6153846153846154,
+      "recall": 0.5,
+      "f1-score": 0.5517241379310345,
+      "support": 16.0
+    },
+    "Unauthorized Access": {
+      "precision": 0.5333333333333333,
+      "recall": 0.5,
+      "f1-score": 0.5161290322580645,
+      "support": 16.0
+    }
+  },
+  "matrix": [
+    [
+      14,
+      1,
+      1
+    ],
+    [
+      2,
+      8,
+      6
+    ],
+    [
+      4,
+      4,
+      8
+    ]
+  ]
+}

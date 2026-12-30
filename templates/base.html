@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Dashboard{% endblock %} | Security Incident Classification Tool</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head><body>
+<aside><div class="brand">🛡️ <b>Security Incident<br>Classification Tool</b></div><nav>
+{% for ep,icon,name in [('dashboard','📊','Dashboard'),('analyze_page','🔍','Analyze'),('history','🗂️','History'),('library','📚','Sample library'),('analytics','📈','Analytics'),('about','ℹ️','About')] %}
+<a href="{{ url_for(ep) }}" class="{{ 'on' if request.endpoint==ep }}">{{icon}} <span>{{name}}</span></a>{% endfor %}</nav></aside>
+<main>{% for kind,msg in get_flashed_messages(with_categories=true) %}<div class="toast {{kind}}" role="status">{{msg}}</div>{% endfor %}
+{% block body %}{% endblock %}
+<footer>Academic project. Results are decision support, not production threat detection.</footer></main>
+<div id="loader" hidden><i></i>Analyzing incident…</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>{% block scripts %}{% endblock %}</body></html>

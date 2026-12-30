@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Analytics{% endblock %}{% block body %}
+<header><h1>Analytics</h1><b>{{total}} incidents analyzed</b></header>
+{% if total %}{% set l = by.keys()|list|tojson %}{% set v = by.values()|map(attribute="n")|list|tojson %}
+<div class="grid two"><div class="card"><h2>Distribution</h2><canvas data-type="pie" data-labels='{{l}}' data-values='{{v}}'></canvas></div>
+<div class="card"><h2>Category comparison</h2><canvas data-type="bar" data-labels='{{l}}' data-values='{{v}}'></canvas></div></div>
+<div class="card"><h2>Incidents per day</h2><canvas data-type="line" data-labels='{{ trend.keys()|list|tojson }}' data-values='{{ trend.values()|list|tojson }}'></canvas></div>
+<div class="card"><h2>Category statistics</h2><table><tr><th>Category</th><th>Count</th><th>Share</th><th>High severity</th></tr>{% for c,s in by.items() %}<tr><td>{{c}}</td><td>{{s.n}}</td><td>{{ (100*s.n/total)|round(1) }}%</td><td>{{s.high}}</td></tr>{% endfor %}</table></div>
+{% else %}<div class="card empty">📈<p>Analyze an incident to see charts.</p></div>{% endif %}
+<div class="card"><h2>Model evaluation</h2><p>5-fold cross-validation on {{m.samples}} synthetic examples. Accuracy: <b>{{ '%.1f'|format(m.accuracy*100) }}%</b></p>
+<div class="scroll"><table><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1-score</th></tr>{% for c,r in m.report.items() %}<tr><td>{{c}}</td>{% for k in ['precision','recall','f1-score'] %}<td>{{ '%.2f'|format(r[k]) }}</td>{% endfor %}</tr>{% endfor %}</table>
+<h2>Confusion matrix</h2><table><tr><th>Actual ↓ / Predicted →</th>{% for c in cats %}<th>{{c}}</th>{% endfor %}</tr>{% for row in m.matrix %}<tr><th>{{ cats[loop.index0] }}</th>{% set r = loop.index0 %}{% for n in row %}<td class="{{ 'hit' if loop.index0==r }}">{{n}}</td>{% endfor %}</tr>{% endfor %}</table></div></div>{% endblock %}

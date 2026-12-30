@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% from "macros.html" import tag %}{% block title %}Sample library{% endblock %}{% block body %}
+<header><h1>Sample incident library</h1></header><div class="grid three">
+{% for c,list in samples.items() %}{% for s in list %}<form method="post" action="{{ url_for('analyze_page') }}" class="card sample">
+<input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="description" value="{{s}}">{{tag(c)}}<p>{{s}}</p><button class="btn ghost">Analyze this sample</button></form>{% endfor %}{% endfor %}</div>{% endblock %}

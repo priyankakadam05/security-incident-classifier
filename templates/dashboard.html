@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% from "macros.html" import table %}{% block body %}
+<header><h1>Incident overview</h1><a class="btn" href="{{ url_for('analyze_page') }}">Quick Analyze</a></header>
+<div class="grid four"><div class="card stat"><b>{{total}}</b>Total analyzed</div>
+{% for c in cats %}<div class="card stat {{ c.split()[0]|lower }}"><b>{{ by.get(c,{}).get('n',0) }}</b>{{c}}</div>{% endfor %}</div>
+<div class="grid two"><div class="card"><h2>Incident distribution</h2>{% if total %}<canvas data-type="doughnut" data-labels='{{ by.keys()|list|tojson }}' data-values='{{ by.values()|map(attribute="n")|list|tojson }}'></canvas>{% else %}<div class="empty">No data yet</div>{% endif %}</div>
+<div class="card"><h2>Classification statistics</h2><table><tr><th>Category</th><th>Count</th><th>Avg. model score</th><th>High severity</th></tr>
+{% for c,s in by.items() %}<tr><td>{{c}}</td><td>{{s.n}}</td><td>{{s.avg}}%</td><td>{{s.high}}</td></tr>{% else %}<tr><td colspan="4">No data yet</td></tr>{% endfor %}</table></div></div>
+<div class="card"><h2>Recent incidents</h2>{{ table(recent, csrf) }}</div>{% endblock %}

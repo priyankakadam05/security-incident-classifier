@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% from "macros.html" import tag %}{% block title %}Result{% endblock %}{% block body %}
+<header><h1>Incident #{{i.id}}</h1><a class="btn" href="{{ url_for('analyze_page') }}">Analyze another</a></header>
+<div class="card result {{ i.category.split()[0]|lower }}"><h2>{{ 'Insufficient confidence' if i.category=='Uncertain' else i.category }}</h2>
+<p>{{tag(i.category)}} Severity: <b class="{{i.severity}}">{{i.severity}}</b>, analyzed {{i.created}}</p>
+<p>Model score (top class): <b>{{i.score}}%</b></p><progress max="100" value="{{i.score}}"></progress>
+<small>{{i.scores}}. This uncalibrated score is not a guarantee of accuracy.</small></div>
+<div class="card"><h2>Description</h2><p>{{i.description}}</p></div>
+<div class="grid two"><div class="card"><h2>Why this result (machine learning)</h2><p>{{i.explanation}}</p>
+<h2>Indicators (keyword rules)</h2><p>{% for k in i.indicators.split(', ') if k %}<span class="tag">{{k}}</span> {% else %}None matched{% endfor %}</p><small>Severity also comes from keyword rules.</small></div>
+<div class="card"><h2>Recommended actions</h2><ul>{% for a in actions %}<li>{{a}}</li>{% endfor %}</ul></div></div>{% endblock %}

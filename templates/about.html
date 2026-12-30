@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}About{% endblock %}{% block body %}
+<header><h1>About the project</h1></header><div class="card"><h2>Purpose</h2><p>Classify sample incidents as Phishing, Malware or Unauthorized Access, explain the result and suggest preventive steps.</p>
+<h2>How it works</h2><ol><li>Flask validates the description.</li><li>TF-IDF turns words and word pairs into numbers.</li><li>Logistic Regression scores the three classes; weak results are marked Uncertain.</li><li>Keyword rules add indicators and severity.</li><li>SQLite stores the analysis for history and charts.</li></ol>
+<h2>Limitations</h2><p>The dataset is small, synthetic and English only, so scores do not reflect real-world performance. The model always learns just three classes, can misread negation and unusual wording, and may wrongly classify unrelated text. It is not a production security system and has no user accounts.</p></div>{% endblock %}
