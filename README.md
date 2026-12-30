@@ -1,5 +1,27 @@
 # Security Incident Classification Tool
 
+A Machine Learning based web application that classifies security incidents into Phishing, Malware and Unauthorized Access.
+
+## 🌐 Live Demo
+
+[Click here to use the live application](https://security-incident-classifier.onrender.com)
+
+## 💻 GitHub Repository
+
+You are viewing the source code of this project.
+
+## 🛠️ Technologies Used
+
+- Python
+- Flask
+- Scikit-learn
+- TF-IDF
+- Logistic Regression
+- SQLite
+- HTML & CSS
+- Render
+
+
 ## Architecture
 Browser (HTML, CSS, JS, Chart.js) -> Flask (app.py) -> classifier.py (TF-IDF + Logistic Regression, plus keyword rules) -> database.py (SQLite) -> pages rendered from stored records.
 
